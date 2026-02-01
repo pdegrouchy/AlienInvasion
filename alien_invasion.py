@@ -5,7 +5,6 @@ from ship import Ship
 
 from Intermediate.AlienInvasion.settings import Settings
 
-
 class AlienInvasion:
      '''Overall class to manage game assets and behavior'''
 
@@ -31,7 +30,7 @@ class AlienInvasion:
              self._update_screen()
 
      def _check_events(self):
-         # Respond to keypresses and mouse events.
+         """Respond to keypresses and mouse events."""
          for event in pygame.event.get():
              if event.type == pygame.QUIT:
                  sys.exit()
@@ -48,6 +47,8 @@ class AlienInvasion:
          elif event.key == pygame.K_LEFT:
              # Move the ship to the left
              self.ship.moving_left = True
+         elif event.key == pygame.K_q:
+             sys.exit()
 
      def _check_keyup_events(self, event):
          """Respond to key releases."""
